@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "FaceSearchAI — Reverse Face Search & Dossier",
+  "short_name": "FaceSearchAI",
+  "version": "1.0.0",
+  "description": "Right-click any photo, drag-screenshot any webpage or video frame, or scan all faces on screen for instant reverse face search & AI dossiers.",
+  "homepage_url": "https://www.facesearchai.com",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open FaceSearchAI Side Panel",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "sidePanel",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.facesearchai.com/*",
+    "https://api-v2.facesearchai.com/*"
+  ],
+  "commands": {
+    "capture-region": {
+      "suggested_key": {
+        "default": "Alt+Shift+F",
+        "mac": "Alt+Shift+F"
+      },
+      "description": "Drag-screenshot any face or video frame on the current page"
+    },
+    "scan-screen": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Alt+Shift+S"
+      },
+      "description": "Auto-detect all faces visible on the current screen"
+    }
+  }
+}
