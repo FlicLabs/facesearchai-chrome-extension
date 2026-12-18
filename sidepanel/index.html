@@ -16,20 +16,32 @@
             <p class="subtitle">Reverse Face Search &amp; AI Dossier</p>
           </div>
         </div>
-        <a
-          id="account-pill"
-          class="account-pill"
-          href="https://www.facesearchai.com/login"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Sign in
-        </a>
+        <div class="topbar-actions">
+          <a
+            id="pass-pill"
+            class="pass-pill"
+            href="https://www.facesearchai.com/pricing?ref=chrome_ext&utm_source=chrome_extension&utm_medium=topbar_pass&utm_campaign=v1_1_0"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="One-Time $5 Pro Deep Search Pass (no login or subscription required)"
+          >
+            $5 Pass
+          </a>
+          <a
+            id="account-pill"
+            class="account-pill"
+            href="https://www.facesearchai.com/login?returnUrl=%2Fdashboard&ref=chrome_ext&utm_source=chrome_extension&utm_medium=topbar_login&utm_campaign=v1_1_0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Sign in
+          </a>
+        </div>
       </header>
 
       <section class="actions-grid" aria-label="Capture tools">
         <button id="btn-region" type="button" class="action-card action-primary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M6 2v4H2M18 2v4h4M6 22v-4H2M18 22v-4h4" stroke-linecap="round" stroke-linejoin="round" />
             <rect x="6" y="6" width="12" height="12" rx="2" stroke-dasharray="3 2" />
           </svg>
@@ -40,7 +52,7 @@
         </button>
 
         <button id="btn-scan-screen" type="button" class="action-card">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="10" r="3.5" />
             <path d="M5 20a7 7 0 0 1 14 0" stroke-linecap="round" />
             <path d="M4 7V5a2 2 0 0 1 2-2h2M20 7V5a2 2 0 0 0-2-2h-2" stroke-linecap="round" />
@@ -57,7 +69,17 @@
         </label>
       </section>
 
-      <div id="status-banner" class="banner hidden"></div>
+      <section id="onboarding-tips" class="tips-bar" aria-label="Quick tips">
+        <div class="tips-head">
+          <span class="tips-badge">Instant · No account needed</span>
+          <button id="btn-dismiss-tips" type="button" class="icon-close-btn" aria-label="Dismiss quick tips">×</button>
+        </div>
+        <p class="tips-copy">
+          Right-click any photo, drag around a paused video frame (<strong>⌥⇧F</strong>), or paste from clipboard.
+        </p>
+      </section>
+
+      <div id="status-banner" class="banner hidden" role="status" aria-live="polite"></div>
 
       <section id="cast-section" class="section hidden">
         <div class="section-head">
@@ -78,13 +100,56 @@
       </section>
 
       <footer class="footer">
-        <a href="https://www.facesearchai.com/live" target="_blank" rel="noopener noreferrer">Live Camera Radar</a>
-        <span>·</span>
-        <a href="https://www.facesearchai.com/video-scan" target="_blank" rel="noopener noreferrer">5-Min Video Scan</a>
-        <span>·</span>
-        <a href="https://www.facesearchai.com/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
+        <div class="footer-growth">
+          <button id="btn-footer-refer" type="button" class="footer-chip">
+            Refer · Free Searches
+          </button>
+          <a
+            id="link-footer-creators"
+            class="footer-chip footer-chip-accent"
+            href="https://www.facesearchai.com/creators?ref=chrome_ext&utm_source=chrome_extension&utm_medium=footer_creators&utm_campaign=v1_1_0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            25% Creator Track ↗
+          </a>
+        </div>
+        <div class="footer-links">
+          <a
+            id="link-footer-live"
+            href="https://www.facesearchai.com/live?ref=chrome_ext&utm_source=chrome_extension&utm_medium=footer&utm_campaign=v1_1_0"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Live Radar</a
+          >
+          <span>·</span>
+          <a
+            id="link-footer-video"
+            href="https://www.facesearchai.com/video-scan?ref=chrome_ext&utm_source=chrome_extension&utm_medium=footer&utm_campaign=v1_1_0"
+            target="_blank"
+            rel="noopener noreferrer"
+            >5-Min Video</a
+          >
+          <span>·</span>
+          <a
+            id="link-footer-pricing"
+            href="https://www.facesearchai.com/pricing?ref=chrome_ext&utm_source=chrome_extension&utm_medium=footer&utm_campaign=v1_1_0"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Pricing</a
+          >
+          <span>·</span>
+          <a
+            id="link-footer-privacy"
+            href="https://www.facesearchai.com/privacy?ref=chrome_ext&utm_source=chrome_extension&utm_medium=footer&utm_campaign=v1_1_0"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Privacy</a
+          >
+        </div>
       </footer>
     </div>
+    <script src="attribution.js"></script>
     <script src="panel.js"></script>
   </body>
 </html>

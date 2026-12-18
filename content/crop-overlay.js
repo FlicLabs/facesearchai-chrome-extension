@@ -32,21 +32,7 @@
     let curY = 0;
     let dragging = false;
 
-    const cleanup = () => {
-      window.removeEventListener("keydown", onKeyDown, true);
-      root.remove();
-      activeCleanup = null;
-    };
-    activeCleanup = cleanup;
-
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        e.stopPropagation();
-        cleanup();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown, true);
+    const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
 
     const updateBox = () => {
       const left = Math.min(startX, curX);
@@ -61,29 +47,9 @@
       dims.textContent = `${Math.round(width)} × ${Math.round(height)} px`;
     };
 
-    root.addEventListener("mousedown", (e) => {
-      if (e.button !== 0) return;
-      e.preventDefault();
-      dragging = true;
-      startX = e.clientX;
-      startY = e.clientY;
-      curX = startX;
-      curY = startY;
-      updateBox();
-    });
-
-    root.addEventListener("mousemove", (e) => {
-      if (!dragging) return;
-      curX = e.clientX;
-      curY = e.clientY;
-      updateBox();
-    });
-
-    root.addEventListener("mouseup", async (e) => {
+    const finishCrop = async () => {
       if (!dragging) return;
       dragging = false;
-      curX = e.clientX;
-      curY = e.clientY;
 
       const left = Math.min(startX, curX);
       const top = Math.min(startY, curY);
@@ -126,12 +92,95 @@
           dataUrl: croppedUrl,
         });
       } catch {
-        // Fallback: send full screenshot
         chrome.runtime.sendMessage({
           type: "FSAI_CROP_COMPLETE",
           dataUrl: screenshotDataUrl,
         });
       }
+    };
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        cleanup();
+      }
+    };
+
+    const onMouseMove = (e) => {
+      if (!dragging) return;
+      curX = clamp(e.clientX, 0, window.innerWidth);
+      curY = clamp(e.clientY, 0, window.innerHeight);
+      updateBox();
+    };
+
+    const onMouseUp = (e) => {
+      if (!dragging) return;
+      curX = clamp(e.clientX, 0, window.innerWidth);
+      curY = clamp(e.clientY, 0, window.innerHeight);
+      void finishCrop();
+    };
+
+    const onBlur = () => {
+      cleanup();
+    };
+
+    const cleanup = () => {
+      window.removeEventListener("keydown", onKeyDown, true);
+      window.removeEventListener("mousemove", onMouseMove, true);
+      window.removeEventListener("mouseup", onMouseUp, true);
+      window.removeEventListener("blur", onBlur);
+      root.remove();
+      activeCleanup = null;
+    };
+    activeCleanup = cleanup;
+
+    window.addEventListener("keydown", onKeyDown, true);
+    window.addEventListener("mousemove", onMouseMove, true);
+    window.addEventListener("mouseup", onMouseUp, true);
+    window.addEventListener("blur", onBlur);
+
+    root.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      dragging = true;
+      startX = clamp(e.clientX, 0, window.innerWidth);
+      startY = clamp(e.clientY, 0, window.innerHeight);
+      curX = startX;
+      curY = startY;
+      updateBox();
+    });
+
+    root.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1) return;
+        e.preventDefault();
+        dragging = true;
+        startX = clamp(e.touches[0].clientX, 0, window.innerWidth);
+        startY = clamp(e.touches[0].clientY, 0, window.innerHeight);
+        curX = startX;
+        curY = startY;
+        updateBox();
+      },
+      { passive: false },
+    );
+
+    root.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!dragging || e.touches.length !== 1) return;
+        e.preventDefault();
+        curX = clamp(e.touches[0].clientX, 0, window.innerWidth);
+        curY = clamp(e.touches[0].clientY, 0, window.innerHeight);
+        updateBox();
+      },
+      { passive: false },
+    );
+
+    root.addEventListener("touchend", () => {
+      if (!dragging) return;
+      void finishCrop();
     });
   }
 

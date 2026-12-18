@@ -1,0 +1,11 @@
+{
+  "name": "facesearchai-chrome-extension",
+  "version": "1.1.0",
+  "private": true,
+  "description": "FaceSearchAI MV3 Chrome Extension — right-click, drag-screenshot video/page cropper, scan screen faces & streaming AI dossier side panel.",
+  "scripts": {
+    "test": "node tests/verify-extension.mjs",
+    "pack": "node scripts/build-zip.mjs",
+    "build": "npm test && npm run pack"
+  }
+}

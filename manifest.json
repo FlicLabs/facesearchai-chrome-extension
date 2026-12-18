@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "FaceSearchAI — Reverse Face Search & Dossier",
   "short_name": "FaceSearchAI",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "minimum_chrome_version": "116",
   "description": "Right-click any photo, drag-screenshot any webpage or video frame, or scan all faces on screen for instant reverse face search & AI dossiers.",
   "homepage_url": "https://www.facesearchai.com",
   "icons": {
@@ -34,8 +35,7 @@
     "storage"
   ],
   "host_permissions": [
-    "https://www.facesearchai.com/*",
-    "https://api-v2.facesearchai.com/*"
+    "https://www.facesearchai.com/*"
   ],
   "commands": {
     "capture-region": {
